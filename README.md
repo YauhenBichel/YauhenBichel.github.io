@@ -5,7 +5,7 @@ grouped by theme. Each card says what the project is, why it helps, and links
 to its demo, measured results, code, docs and Hugging Face models or datasets
 where they exist.
 
-Site: https://yauhenbichel.github.io/eugenebichel.github.io/
+Site: https://yauhenbichel.github.io/
 
 ![Screenshot of the portfolio page](docs/screenshot.png)
 
@@ -72,10 +72,8 @@ The build adds what search engines and AI assistants read:
   [llmstxt.org](https://llmstxt.org)), `sitemap.xml` and `robots.txt`, which
   lets every crawler in, AI crawlers included.
 
-Crawlers only read `robots.txt` and `llms.txt` at the root of a domain. While
-the site lives under `/eugenebichel.github.io/`, they are linked from the page
-instead; renaming the repository to `YauhenBichel.github.io` moves the site to
-the root and makes them work as intended.
+The repository is named `YauhenBichel.github.io`, so the site is served at the
+root of the domain, where crawlers look for `robots.txt` and `llms.txt`.
 
 ## Old demo
 
