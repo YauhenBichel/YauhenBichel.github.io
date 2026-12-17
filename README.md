@@ -63,8 +63,8 @@ dead links. It only reports; it never rewrites descriptions.
 
 ## Old demo
 
-The original AngularJS demo now lives in `legacy/`. It is not part of the
-built site.
+The original AngularJS demo ("Monkey tricks") was removed. It is still in the
+git history before this change.
 
 ## Contributors
 
