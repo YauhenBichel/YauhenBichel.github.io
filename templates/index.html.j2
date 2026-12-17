@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ owner.name }}: projects</title>
+  <meta name="description" content="Public projects by {{ owner.name }}: home AI server, privacy tools, Belarusian speech, robots and more, with demos and measured results.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the projects</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>{{ owner.name }}</h1>
+      <p class="intro">{{ owner.intro }}</p>
+      <ul class="profile-links">
+        <li><a href="https://github.com/{{ owner.github }}">GitHub: {{ owner.github }}</a></li>
+        {% if owner.huggingface %}
+        <li><a href="{{ owner.huggingface }}">Hugging Face models and datasets</a></li>
+        {% endif %}
+      </ul>
+      <nav aria-label="Themes">
+        <ul class="theme-nav">
+          <li><a href="#featured">Featured</a></li>
+          {% for theme in themes %}
+          <li><a href="#theme-{{ theme.id }}">{{ theme.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div id="filter" class="filter" hidden>
+        <label for="tag-filter">Show projects tagged</label>
+        <select id="tag-filter">
+          <option value="">all tags ({{ count }} projects)</option>
+          {% for tag in tags %}
+          <option value="{{ tag }}">{{ tag }}</option>
+          {% endfor %}
+        </select>
+        <p id="filter-status" class="filter-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section id="featured" aria-labelledby="featured-title">
+        <h2 id="featured-title">Featured</h2>
+        <p class="section-blurb">Projects with a demo you can try or results you can check.</p>
+        <ul class="cards">
+          {% for p in featured %}
+          {% include "card.html.j2" %}
+          {% endfor %}
+        </ul>
+      </section>
+
+      {% for theme in themes %}
+      <section id="theme-{{ theme.id }}" class="theme" aria-labelledby="theme-{{ theme.id }}-title">
+        <h2 id="theme-{{ theme.id }}-title">{{ theme.title }}</h2>
+        <p class="section-blurb">{{ theme.blurb }}</p>
+        <ul class="cards">
+          {% for p in theme.projects %}
+          {% include "card.html.j2" %}
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      {% if owner.translations %}<p>{{ owner.translations }}</p>{% endif %}
+      <p>Facts on this page come from each project's own README. Built from
+        <a href="https://github.com/{{ owner.github }}/eugenebichel.github.io">this repository</a>.</p>
+    </div>
+  </footer>
+  <script src="assets/filter.js" defer></script>
+</body>
+</html>

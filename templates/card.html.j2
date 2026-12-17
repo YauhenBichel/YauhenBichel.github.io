@@ -1,0 +1,22 @@
+<li class="card{% if p.featured and theme is not defined %} card-featured{% endif %}" data-tags="{{ p.tags | join(' ') }}"{% if theme is not defined %} id="featured-{{ p.slug }}"{% else %} id="{{ p.slug }}"{% endif %}>
+  <h3 class="card-title">{{ p.name }}</h3>
+  <p class="card-what">{{ p.summary }}</p>
+  <p class="card-why"><span class="label">Why it helps:</span> {{ p.why }}</p>
+  {% if p.facts %}
+  <ul class="card-facts" aria-label="Measured results">
+    {% for fact in p.facts %}
+    <li>{{ fact }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <ul class="card-tags" aria-label="Tags">
+    {% for tag in p.tags %}
+    <li>{{ tag }}</li>
+    {% endfor %}
+  </ul>
+  <ul class="card-links" aria-label="Links for {{ p.name }}">
+    {% for link in p.links %}
+    <li><a href="{{ link.url }}" class="link-{{ link.kind }}">{{ link.label }}<span class="visually-hidden"> for {{ p.name }}</span></a></li>
+    {% endfor %}
+  </ul>
+</li>

@@ -1,80 +1,871 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Yauhen Bichel github.io web site">
-    <meta name="author" content="Yauhen Bichel">
-
-    <title>Monkey tricks</title>
-
-    <link rel="stylesheet" href="dist/assets/styles/bootstrap.min.css">
-    <link rel="stylesheet" href="dist/assets/styles/app.css">
-    <script src="dist/libs/angular.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Yauhen Bichel: projects</title>
+  <meta name="description" content="Public projects by Yauhen Bichel: home AI server, privacy tools, Belarusian speech, robots and more, with demos and measured results.">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to the projects</a>
 
-<body ng-app="MonkeyTricksApp">
-
-    <nav class="navbar navbar-default">
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#">Home</a>
-            </div>
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <!--<form class="navbar-form navbar-left">
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Search">
-                    </div>
-                    <button type="submit" class="btn btn-default">Submit</button>
-                </form>-->
-               <!-- <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#">Link</a></li>
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dropdown <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#">Action</a></li>
-                            <li><a href="#">Another action</a></li>
-                            <li><a href="#">Something else here</a></li>
-                            <li role="separator" class="divider"></li>
-                            <li><a href="#">Separated link</a></li>
-                        </ul>
-                    </li>
-                </ul>-->
-            </div>
-        </div>
-    </nav>
-
-    <div class="container">
-        <div class="col-lg-6">
-            <div ng-controller="MainController as main" layout="column" ng-cloak="">
-                {{ main.greeting }}
-                <br />
-                <paint-area />
-            </div>
-        </div>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Yauhen Bichel</h1>
+      <p class="intro">I build software, and in my own time I build things around AI that runs at home instead of in the cloud. These are my public projects, grouped by theme. Each card says what the project is, why it can help, and links to a demo, measured results and the code where they exist.</p>
+      <ul class="profile-links">
+        <li><a href="https://github.com/YauhenBichel">GitHub: YauhenBichel</a></li>
+        <li><a href="https://huggingface.co/YauhenBichel">Hugging Face models and datasets</a></li>
+      </ul>
+      <nav aria-label="Themes">
+        <ul class="theme-nav">
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#theme-yserver">yserver: my home AI server</a></li>
+          <li><a href="#theme-assistants">Tools for AI coding assistants</a></li>
+          <li><a href="#theme-models">Models and benchmarks</a></li>
+          <li><a href="#theme-privacy">Privacy and safety</a></li>
+          <li><a href="#theme-belarusian">Belarusian language</a></li>
+          <li><a href="#theme-robots">Robots and apps</a></li>
+          <li><a href="#theme-cloud">GitHub and cloud tooling</a></li>
+          <li><a href="#theme-other">Other experiments</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <footer>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <p>Copyright &copy; EugeneBichel.github.io 2017</p>
-                    </div>
-                </div>
-            </div>
-        </footer>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div id="filter" class="filter" hidden>
+        <label for="tag-filter">Show projects tagged</label>
+        <select id="tag-filter">
+          <option value="">all tags (45 projects)</option>
+          <option value="amd">amd</option>
+          <option value="architecture">architecture</option>
+          <option value="aws">aws</option>
+          <option value="backups">backups</option>
+          <option value="belarusian">belarusian</option>
+          <option value="calendar">calendar</option>
+          <option value="chatbot">chatbot</option>
+          <option value="ci">ci</option>
+          <option value="classifier">classifier</option>
+          <option value="claude-code">claude-code</option>
+          <option value="cli">cli</option>
+          <option value="code-review">code-review</option>
+          <option value="dotnet">dotnet</option>
+          <option value="example">example</option>
+          <option value="git">git</option>
+          <option value="github-actions">github-actions</option>
+          <option value="grpc">grpc</option>
+          <option value="health">health</option>
+          <option value="huggingface">huggingface</option>
+          <option value="images">images</option>
+          <option value="ios">ios</option>
+          <option value="java">java</option>
+          <option value="jax">jax</option>
+          <option value="linux">linux</option>
+          <option value="llm">llm</option>
+          <option value="macos">macos</option>
+          <option value="maps">maps</option>
+          <option value="mcp">mcp</option>
+          <option value="memory">memory</option>
+          <option value="monitoring">monitoring</option>
+          <option value="nlp">nlp</option>
+          <option value="notes">notes</option>
+          <option value="ollama">ollama</option>
+          <option value="onnx">onnx</option>
+          <option value="performance">performance</option>
+          <option value="plugin">plugin</option>
+          <option value="poetry">poetry</option>
+          <option value="privacy">privacy</option>
+          <option value="python">python</option>
+          <option value="react-native">react-native</option>
+          <option value="regex">regex</option>
+          <option value="robotics">robotics</option>
+          <option value="self-hosted">self-hosted</option>
+          <option value="simulation">simulation</option>
+          <option value="skills">skills</option>
+          <option value="speech">speech</option>
+          <option value="spring">spring</option>
+          <option value="sqlite">sqlite</option>
+          <option value="terraform">terraform</option>
+          <option value="testing">testing</option>
+          <option value="tracing">tracing</option>
+          <option value="training">training</option>
+          <option value="voice">voice</option>
+          <option value="vscode">vscode</option>
+          <option value="web">web</option>
+        </select>
+        <p id="filter-status" class="filter-status" role="status" aria-live="polite"></p>
+      </div>
 
-    <script src="dist/libs/jquery.min.js"></script>
-    <script src="dist/libs/bootstrap.min.js"></script>
-    <script src="dist/app/monkeyTricks.js"></script>
-    <script src="dist/app/paintArea.js"></script>
+      <section id="featured" aria-labelledby="featured-title">
+        <h2 id="featured-title">Featured</h2>
+        <p class="section-blurb">Projects with a demo you can try or results you can check.</p>
+        <ul class="cards">
+<li class="card card-featured" data-tags="llm self-hosted architecture" id="featured-yserver-local-llm-system">
+  <h3 class="card-title">yserver-local-llm-system</h3>
+  <p class="card-what">A write-up of how one small computer at home runs open AI language models for my coding tools.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Shows, with measured numbers, what a home AI server can really do and what went wrong along the way.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>132 test requests, 0 failures (measured 19 Sep 2026)</li>
+    <li>0.64 s until the first word appears, then about 50 tokens (word pieces) per second</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>self-hosted</li>
+    <li>architecture</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for yserver-local-llm-system">
+    <li><a href="https://huggingface.co/spaces/YauhenBichel/my-own-llm-system" class="link-demo">Demo<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/yserver-local-llm-system/blob/main/docs/numbers.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/yserver-local-llm-system/tree/main/talk" class="link-docs">Docs<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/yserver-local-llm-system" class="link-code">Code<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+  </ul>
+</li><li class="card card-featured" data-tags="llm training python" id="featured-tiny-python-llm">
+  <h3 class="card-title">tiny-python-llm</h3>
+  <p class="card-what">A very small AI model that writes Python code, trained from scratch on my home server.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Shows honestly what a model this small can and cannot do, with every step written down.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>14 million parameters, trained on 31.5 million tokens</li>
+    <li>Solves 0.6% of the HumanEval coding test (1 of 164); the similar-sized codeparrot-small solves 4.3%</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>training</li>
+    <li>python</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for tiny-python-llm">
+    <li><a href="https://github.com/YauhenBichel/tiny-python-llm/blob/main/docs/BENCHMARK-2026-12-15-14m.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for tiny-python-llm</span></a></li>
+    <li><a href="https://huggingface.co/YauhenBichel/tiny-python-llm-14m" class="link-model">Model<span class="visually-hidden"> for tiny-python-llm</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/tiny-python-llm" class="link-code">Code<span class="visually-hidden"> for tiny-python-llm</span></a></li>
+  </ul>
+</li><li class="card card-featured" data-tags="llm python ollama" id="featured-py-harness">
+  <h3 class="card-title">py-harness</h3>
+  <p class="card-what">Lets a small AI model running on your own computer answer questions about, write tests for and fix one folder of Python code.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Coding help with no cloud service; its own notes say it is not yet ready for everyday use, and show why.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>8B model: 9 of 9 on the daily test set</li>
+    <li>Writing changes in a real 4,580-file project: works 1 time in 12</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>python</li>
+    <li>ollama</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for py-harness">
+    <li><a href="https://yauhenbichel.github.io/py-harness/investigations/" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://yauhenbichel.github.io/py-harness/" class="link-docs">Docs<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://huggingface.co/YauhenBichel/python-vibe-0.5b" class="link-model">Model<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://huggingface.co/datasets/YauhenBichel/py-harness-intents" class="link-dataset">Dataset<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://pypi.org/project/py-harness-cli/" class="link-package">Package<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/py-harness" class="link-code">Code<span class="visually-hidden"> for py-harness</span></a></li>
+  </ul>
+</li><li class="card card-featured" data-tags="privacy llm classifier" id="featured-privacy-gate-llm">
+  <h3 class="card-title">privacy-gate-llm</h3>
+  <p class="card-what">Spots health details, passwords and other personal data in a message before it is sent to a cloud AI, so that message can stay on your computer.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Catches private details written in plain words, which simple pattern rules miss. It is not a medical device.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>Catches 110 of 111 sensitive examples (99.1%) in a 206-example test set</li>
+    <li>Wrongly holds back 5.3% of safe messages</li>
+    <li>Pattern rules (regex) alone catch 9.0%</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>privacy</li>
+    <li>llm</li>
+    <li>classifier</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for privacy-gate-llm">
+    <li><a href="https://huggingface.co/spaces/YauhenBichel/privacy-gate-llm-demo" class="link-demo">Demo<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://yauhenbichel.github.io/privacy-gate-llm/" class="link-docs">Docs<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://huggingface.co/YauhenBichel/privacy-gate-llm" class="link-model">Model<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://huggingface.co/datasets/YauhenBichel/privacy-gate-gold" class="link-dataset">Dataset<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://pypi.org/project/privacy-gate-llm/" class="link-package">Package<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/privacy-gate-llm" class="link-code">Code<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+  </ul>
+</li><li class="card card-featured" data-tags="speech belarusian onnx" id="featured-belarusian-asr">
+  <h3 class="card-title">belarusian-asr</h3>
+  <p class="card-what">Turns spoken Belarusian into text on an ordinary computer, without a graphics card.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Much more accurate and much faster than a well-known general model on Belarusian speech.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>On 200 test recordings: 4.7% wrong letters and 12.9% wrong words</li>
+    <li>Whisper large-v3 on the same recordings: 10.4% wrong letters and 43.1% wrong words</li>
+    <li>0.19 s per recording against 7.09 s: 37 times faster</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>speech</li>
+    <li>belarusian</li>
+    <li>onnx</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for belarusian-asr">
+    <li><a href="https://yauhenbichel.github.io/belarusian-asr/" class="link-demo">Demo (web page)<span class="visually-hidden"> for belarusian-asr</span></a></li>
+    <li><a href="https://huggingface.co/spaces/YauhenBichel/belarusian-asr" class="link-demo">Demo (Hugging Face)<span class="visually-hidden"> for belarusian-asr</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-asr/blob/main/docs/BENCHMARKS.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for belarusian-asr</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-asr" class="link-code">Code<span class="visually-hidden"> for belarusian-asr</span></a></li>
+  </ul>
+</li><li class="card card-featured" data-tags="robotics simulation llm" id="featured-humanoid-companion">
+  <h3 class="card-title">humanoid-companion</h3>
+  <p class="card-what">A simulated humanoid robot that walks, waves and talks, controlled by an AI model running at home.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A safe way to try robot ideas on a computer before touching real hardware.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>Walked 5.27 m in 10 s (0.53 m/s) in the MuJoCo physics simulator</li>
+    <li>Walks steadily from 0.3 to 0.8 m/s</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>robotics</li>
+    <li>simulation</li>
+    <li>llm</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for humanoid-companion">
+    <li><a href="https://github.com/YauhenBichel/humanoid-companion/blob/main/docs/media/demo-with-sound.mp4" class="link-demo">Demo<span class="visually-hidden"> for humanoid-companion</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/humanoid-companion/blob/main/docs/speed-sweep.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for humanoid-companion</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/humanoid-companion" class="link-code">Code<span class="visually-hidden"> for humanoid-companion</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+
+      <section id="theme-yserver" class="theme" aria-labelledby="theme-yserver-title">
+        <h2 id="theme-yserver-title">yserver: my home AI server</h2>
+        <p class="section-blurb">One small computer at home runs open AI language models for my coding tools. These projects build, measure and look after it.</p>
+        <ul class="cards">
+<li class="card" data-tags="llm self-hosted architecture" id="yserver-local-llm-system">
+  <h3 class="card-title">yserver-local-llm-system</h3>
+  <p class="card-what">A write-up of how one small computer at home runs open AI language models for my coding tools.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Shows, with measured numbers, what a home AI server can really do and what went wrong along the way.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>132 test requests, 0 failures (measured 19 Sep 2026)</li>
+    <li>0.64 s until the first word appears, then about 50 tokens (word pieces) per second</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>self-hosted</li>
+    <li>architecture</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for yserver-local-llm-system">
+    <li><a href="https://huggingface.co/spaces/YauhenBichel/my-own-llm-system" class="link-demo">Demo<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/yserver-local-llm-system/blob/main/docs/numbers.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/yserver-local-llm-system/tree/main/talk" class="link-docs">Docs<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/yserver-local-llm-system" class="link-code">Code<span class="visually-hidden"> for yserver-local-llm-system</span></a></li>
+  </ul>
+</li><li class="card" data-tags="llm tracing self-hosted" id="llm-hops">
+  <h3 class="card-title">llm-hops</h3>
+  <p class="card-what">Records what happens inside each request to a home AI server, so you can see where the time goes.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Tells you whether a slow answer was waiting in a queue, loading the model or actually thinking.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>Handles 9,935 trace records (spans) per second using 33 MB of memory</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>tracing</li>
+    <li>self-hosted</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for llm-hops">
+    <li><a href="https://github.com/YauhenBichel/llm-hops/blob/main/docs/privacy.md" class="link-docs">Docs<span class="visually-hidden"> for llm-hops</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/llm-hops" class="link-code">Code<span class="visually-hidden"> for llm-hops</span></a></li>
+  </ul>
+</li><li class="card" data-tags="llm cli python" id="moe-fit">
+  <h3 class="card-title">moe-fit</h3>
+  <p class="card-what">Tells you whether a large &#34;mixture-of-experts&#34; AI model will fit on your computer, and how fast it might run, before you download it.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Reads a 3 MB index file instead of downloading hundreds of gigabytes of model weights.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>cli</li>
+    <li>python</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for moe-fit">
+    <li><a href="https://pypi.org/project/moe-fit/" class="link-package">Package<span class="visually-hidden"> for moe-fit</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/moe-fit" class="link-code">Code<span class="visually-hidden"> for moe-fit</span></a></li>
+  </ul>
+</li><li class="card" data-tags="llm cli mcp" id="ai-models-comparison">
+  <h3 class="card-title">ai-models-comparison</h3>
+  <p class="card-what">Lists new open AI models and shows which ones fit your graphics card and memory.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Saves you downloading a model only to find it does not fit; it downloads nothing itself.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>cli</li>
+    <li>mcp</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for ai-models-comparison">
+    <li><a href="https://github.com/YauhenBichel/ai-models-comparison" class="link-code">Code<span class="visually-hidden"> for ai-models-comparison</span></a></li>
+  </ul>
+</li><li class="card" data-tags="amd jax python" id="strix-halo-jax">
+  <h3 class="card-title">strix-halo-jax</h3>
+  <p class="card-what">Instructions and a test for running the JAX and MuJoCo MJX machine learning and physics libraries on an AMD Strix Halo computer.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Uses ordinary pip packages, and the test stops cleanly instead of hanging when something is broken.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>amd</li>
+    <li>jax</li>
+    <li>python</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for strix-halo-jax">
+    <li><a href="https://github.com/YauhenBichel/strix-halo-jax/blob/main/docs/evidence-2026-09-11.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for strix-halo-jax</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/strix-halo-jax" class="link-code">Code<span class="visually-hidden"> for strix-halo-jax</span></a></li>
+  </ul>
+</li><li class="card" data-tags="vscode llm self-hosted" id="yserver-vscode">
+  <h3 class="card-title">yserver-vscode</h3>
+  <p class="card-what">A VS Code extension that sends selected code to your own AI server and shows the answer.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Lets you ask about code without sending it to a cloud service.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>vscode</li>
+    <li>llm</li>
+    <li>self-hosted</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for yserver-vscode">
+    <li><a href="https://github.com/YauhenBichel/yserver-vscode" class="link-code">Code<span class="visually-hidden"> for yserver-vscode</span></a></li>
+  </ul>
+</li><li class="card" data-tags="linux monitoring" id="silent-failures">
+  <h3 class="card-title">silent-failures</h3>
+  <p class="card-what">Read-only checks that find problems a Linux server will not tell you about, such as a stopped watchdog or failing scheduled jobs.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Catches quiet failures before they turn into a dead server; it changes nothing.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>linux</li>
+    <li>monitoring</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for silent-failures">
+    <li><a href="https://github.com/YauhenBichel/silent-failures" class="link-code">Code<span class="visually-hidden"> for silent-failures</span></a></li>
+  </ul>
+</li><li class="card" data-tags="backups linux sqlite" id="server-durability">
+  <h3 class="card-title">server-durability</h3>
+  <p class="card-what">Checks whether your server could lose data: its databases, its files, its backups and whether those backups really restore.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A backup you have never restored is only a hope; this tests it.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>backups</li>
+    <li>linux</li>
+    <li>sqlite</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for server-durability">
+    <li><a href="https://huggingface.co/datasets/YauhenBichel/yserver-durability-experiments" class="link-dataset">Dataset<span class="visually-hidden"> for server-durability</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/server-durability" class="link-code">Code<span class="visually-hidden"> for server-durability</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-assistants" class="theme" aria-labelledby="theme-assistants-title">
+        <h2 id="theme-assistants-title">Tools for AI coding assistants</h2>
+        <p class="section-blurb">Add-ons for AI coding assistants such as Claude Code: they keep context, check the code the assistant writes, and save me time.</p>
+        <ul class="cards">
+<li class="card" data-tags="claude-code plugin" id="context-handoff">
+  <h3 class="card-title">context-handoff</h3>
+  <p class="card-what">A Claude Code plugin that saves your conversation word for word before the assistant shortens its memory, and gives it back afterwards.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Long sessions stop forgetting what you asked for.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>claude-code</li>
+    <li>plugin</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for context-handoff">
+    <li><a href="https://yauhenbichel.github.io/context-handoff/" class="link-docs">Docs<span class="visually-hidden"> for context-handoff</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/context-handoff" class="link-code">Code<span class="visually-hidden"> for context-handoff</span></a></li>
+  </ul>
+</li><li class="card" data-tags="claude-code plugin" id="owner-queue">
+  <h3 class="card-title">owner-queue</h3>
+  <p class="card-what">A Claude Code plugin that collects everything your AI sessions are waiting on you for (pull requests, permission prompts, questions) in one list.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> When several sessions run at once, nothing waiting for you gets lost.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>claude-code</li>
+    <li>plugin</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for owner-queue">
+    <li><a href="https://github.com/YauhenBichel/owner-queue" class="link-code">Code<span class="visually-hidden"> for owner-queue</span></a></li>
+  </ul>
+</li><li class="card" data-tags="llm memory git" id="memlane">
+  <h3 class="card-title">memlane</h3>
+  <p class="card-what">One notebook of facts, stored on your own machine, that your AI coding sessions read when they start.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> You stop repeating the same background to every session, and private notes never leave your computer.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>memory</li>
+    <li>git</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for memlane">
+    <li><a href="https://github.com/YauhenBichel/memlane/blob/main/docs/benchmarks.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for memlane</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/memlane" class="link-code">Code<span class="visually-hidden"> for memlane</span></a></li>
+  </ul>
+</li><li class="card" data-tags="code-review mcp claude-code" id="code-gate">
+  <h3 class="card-title">code-gate</h3>
+  <p class="card-what">Checks code written by an AI for security holes, slow algorithms and missing timeouts.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Catches common AI coding mistakes before a person has to review them.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>code-review</li>
+    <li>mcp</li>
+    <li>claude-code</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for code-gate">
+    <li><a href="https://github.com/YauhenBichel/code-gate" class="link-code">Code<span class="visually-hidden"> for code-gate</span></a></li>
+  </ul>
+</li><li class="card" data-tags="skills llm" id="engineering-skills">
+  <h3 class="card-title">engineering-skills</h3>
+  <p class="card-what">34 written playbooks (&#34;skills&#34;) that tell an AI coding assistant how to plan, build, test, debug, review and ship work.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Gives an assistant, or a small local model, a clear checklist for each kind of task.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>skills</li>
+    <li>llm</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for engineering-skills">
+    <li><a href="https://github.com/YauhenBichel/engineering-skills" class="link-code">Code<span class="visually-hidden"> for engineering-skills</span></a></li>
+  </ul>
+</li><li class="card" data-tags="calendar mcp cli" id="when-free">
+  <h3 class="card-title">when-free</h3>
+  <p class="card-what">Finds the free time slots in your Google, Outlook or iCloud calendars.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> An assistant can offer meeting times for you; it runs on your machine and only reads calendars.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>calendar</li>
+    <li>mcp</li>
+    <li>cli</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for when-free">
+    <li><a href="https://github.com/YauhenBichel/when-free" class="link-code">Code<span class="visually-hidden"> for when-free</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-models" class="theme" aria-labelledby="theme-models-title">
+        <h2 id="theme-models-title">Models and benchmarks</h2>
+        <p class="section-blurb">Small language models I trained or tuned myself, with honest scores.</p>
+        <ul class="cards">
+<li class="card" data-tags="llm training python" id="tiny-python-llm">
+  <h3 class="card-title">tiny-python-llm</h3>
+  <p class="card-what">A very small AI model that writes Python code, trained from scratch on my home server.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Shows honestly what a model this small can and cannot do, with every step written down.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>14 million parameters, trained on 31.5 million tokens</li>
+    <li>Solves 0.6% of the HumanEval coding test (1 of 164); the similar-sized codeparrot-small solves 4.3%</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>training</li>
+    <li>python</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for tiny-python-llm">
+    <li><a href="https://github.com/YauhenBichel/tiny-python-llm/blob/main/docs/BENCHMARK-2026-12-15-14m.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for tiny-python-llm</span></a></li>
+    <li><a href="https://huggingface.co/YauhenBichel/tiny-python-llm-14m" class="link-model">Model<span class="visually-hidden"> for tiny-python-llm</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/tiny-python-llm" class="link-code">Code<span class="visually-hidden"> for tiny-python-llm</span></a></li>
+  </ul>
+</li><li class="card" data-tags="llm python ollama" id="py-harness">
+  <h3 class="card-title">py-harness</h3>
+  <p class="card-what">Lets a small AI model running on your own computer answer questions about, write tests for and fix one folder of Python code.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Coding help with no cloud service; its own notes say it is not yet ready for everyday use, and show why.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>8B model: 9 of 9 on the daily test set</li>
+    <li>Writing changes in a real 4,580-file project: works 1 time in 12</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>llm</li>
+    <li>python</li>
+    <li>ollama</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for py-harness">
+    <li><a href="https://yauhenbichel.github.io/py-harness/investigations/" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://yauhenbichel.github.io/py-harness/" class="link-docs">Docs<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://huggingface.co/YauhenBichel/python-vibe-0.5b" class="link-model">Model<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://huggingface.co/datasets/YauhenBichel/py-harness-intents" class="link-dataset">Dataset<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://pypi.org/project/py-harness-cli/" class="link-package">Package<span class="visually-hidden"> for py-harness</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/py-harness" class="link-code">Code<span class="visually-hidden"> for py-harness</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-privacy" class="theme" aria-labelledby="theme-privacy-title">
+        <h2 id="theme-privacy-title">Privacy and safety</h2>
+        <p class="section-blurb">Tools that keep private data from leaking into AI services or public uploads.</p>
+        <ul class="cards">
+<li class="card" data-tags="privacy llm classifier" id="privacy-gate-llm">
+  <h3 class="card-title">privacy-gate-llm</h3>
+  <p class="card-what">Spots health details, passwords and other personal data in a message before it is sent to a cloud AI, so that message can stay on your computer.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Catches private details written in plain words, which simple pattern rules miss. It is not a medical device.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>Catches 110 of 111 sensitive examples (99.1%) in a 206-example test set</li>
+    <li>Wrongly holds back 5.3% of safe messages</li>
+    <li>Pattern rules (regex) alone catch 9.0%</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>privacy</li>
+    <li>llm</li>
+    <li>classifier</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for privacy-gate-llm">
+    <li><a href="https://huggingface.co/spaces/YauhenBichel/privacy-gate-llm-demo" class="link-demo">Demo<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://yauhenbichel.github.io/privacy-gate-llm/" class="link-docs">Docs<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://huggingface.co/YauhenBichel/privacy-gate-llm" class="link-model">Model<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://huggingface.co/datasets/YauhenBichel/privacy-gate-gold" class="link-dataset">Dataset<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://pypi.org/project/privacy-gate-llm/" class="link-package">Package<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/privacy-gate-llm" class="link-code">Code<span class="visually-hidden"> for privacy-gate-llm</span></a></li>
+  </ul>
+</li><li class="card" data-tags="privacy images mcp" id="localpix">
+  <h3 class="card-title">localpix</h3>
+  <p class="card-what">Reads pictures and PDFs on your own computer and covers private values, such as account numbers, before you share them.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> No internet and no AI model involved, so the picture never leaves your machine.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>privacy</li>
+    <li>images</li>
+    <li>mcp</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for localpix">
+    <li><a href="https://github.com/YauhenBichel/localpix" class="link-code">Code<span class="visually-hidden"> for localpix</span></a></li>
+  </ul>
+</li><li class="card" data-tags="regex testing" id="regex-parity">
+  <h3 class="card-title">regex-parity</h3>
+  <p class="card-what">Makes one set of text-matching rules (regular expressions) give the same answer in seven programming languages.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A privacy filter that behaves differently in each language leaks data; this keeps them in step, even on look-alike characters.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>regex</li>
+    <li>testing</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for regex-parity">
+    <li><a href="https://yauhenbichel.github.io/regex-parity/" class="link-docs">Docs<span class="visually-hidden"> for regex-parity</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/regex-parity" class="link-code">Code<span class="visually-hidden"> for regex-parity</span></a></li>
+  </ul>
+</li><li class="card" data-tags="huggingface privacy cli" id="hf-publish">
+  <h3 class="card-title">hf-publish</h3>
+  <p class="card-what">Uploads a folder to Hugging Face, a site for sharing AI models and data, after checking it for leaked secrets.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Scans, uploads, checks the result and tells you how to undo it.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>huggingface</li>
+    <li>privacy</li>
+    <li>cli</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for hf-publish">
+    <li><a href="https://github.com/YauhenBichel/hf-publish" class="link-code">Code<span class="visually-hidden"> for hf-publish</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-belarusian" class="theme" aria-labelledby="theme-belarusian-title">
+        <h2 id="theme-belarusian-title">Belarusian language</h2>
+        <p class="section-blurb">Speech, voice and language tools for Belarusian, a language with few digital tools.</p>
+        <ul class="cards">
+<li class="card" data-tags="speech belarusian onnx" id="belarusian-asr">
+  <h3 class="card-title">belarusian-asr</h3>
+  <p class="card-what">Turns spoken Belarusian into text on an ordinary computer, without a graphics card.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Much more accurate and much faster than a well-known general model on Belarusian speech.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>On 200 test recordings: 4.7% wrong letters and 12.9% wrong words</li>
+    <li>Whisper large-v3 on the same recordings: 10.4% wrong letters and 43.1% wrong words</li>
+    <li>0.19 s per recording against 7.09 s: 37 times faster</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>speech</li>
+    <li>belarusian</li>
+    <li>onnx</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for belarusian-asr">
+    <li><a href="https://yauhenbichel.github.io/belarusian-asr/" class="link-demo">Demo (web page)<span class="visually-hidden"> for belarusian-asr</span></a></li>
+    <li><a href="https://huggingface.co/spaces/YauhenBichel/belarusian-asr" class="link-demo">Demo (Hugging Face)<span class="visually-hidden"> for belarusian-asr</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-asr/blob/main/docs/BENCHMARKS.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for belarusian-asr</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-asr" class="link-code">Code<span class="visually-hidden"> for belarusian-asr</span></a></li>
+  </ul>
+</li><li class="card" data-tags="speech belarusian" id="belarusian-tts">
+  <h3 class="card-title">belarusian-tts</h3>
+  <p class="card-what">Reads Belarusian text aloud in a native speaker&#39;s voice, on your own server.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Works with tools built for the OpenAI speech interface, with no cloud service.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>speech</li>
+    <li>belarusian</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for belarusian-tts">
+    <li><a href="https://github.com/YauhenBichel/belarusian-tts/blob/main/docs/media/before-after.mp4" class="link-demo">Demo<span class="visually-hidden"> for belarusian-tts</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-tts" class="link-code">Code<span class="visually-hidden"> for belarusian-tts</span></a></li>
+  </ul>
+</li><li class="card" data-tags="belarusian nlp poetry" id="belarusian-verse">
+  <h3 class="card-title">belarusian-verse</h3>
+  <p class="card-what">Checks stress, rhyme, rhythm and word agreement in Belarusian poems.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Helps poets and language researchers; built on GrammarDB, a Belarusian grammar database.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>belarusian</li>
+    <li>nlp</li>
+    <li>poetry</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for belarusian-verse">
+    <li><a href="https://huggingface.co/datasets/YauhenBichel/belarusian-verse" class="link-dataset">Dataset<span class="visually-hidden"> for belarusian-verse</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-verse" class="link-code">Code<span class="visually-hidden"> for belarusian-verse</span></a></li>
+  </ul>
+</li><li class="card" data-tags="belarusian web privacy" id="belarusian-captcha">
+  <h3 class="card-title">belarusian-captcha</h3>
+  <p class="card-what">A &#34;prove you are human&#34; check for web sites, in Belarusian: you finish a proverb.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> No cookies and no third parties. Still early: the demo uses placeholder questions.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>belarusian</li>
+    <li>web</li>
+    <li>privacy</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for belarusian-captcha">
+    <li><a href="https://yauhenbichel.github.io/belarusian-captcha/" class="link-demo">Demo<span class="visually-hidden"> for belarusian-captcha</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/belarusian-captcha" class="link-code">Code<span class="visually-hidden"> for belarusian-captcha</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-robots" class="theme" aria-labelledby="theme-robots-title">
+        <h2 id="theme-robots-title">Robots and apps</h2>
+        <p class="section-blurb">A simulated walking robot, a desktop helper and building blocks for phone apps.</p>
+        <ul class="cards">
+<li class="card" data-tags="robotics simulation llm" id="humanoid-companion">
+  <h3 class="card-title">humanoid-companion</h3>
+  <p class="card-what">A simulated humanoid robot that walks, waves and talks, controlled by an AI model running at home.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A safe way to try robot ideas on a computer before touching real hardware.</p>
+  <ul class="card-facts" aria-label="Measured results">
+    <li>Walked 5.27 m in 10 s (0.53 m/s) in the MuJoCo physics simulator</li>
+    <li>Walks steadily from 0.3 to 0.8 m/s</li>
+  </ul>
+  <ul class="card-tags" aria-label="Tags">
+    <li>robotics</li>
+    <li>simulation</li>
+    <li>llm</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for humanoid-companion">
+    <li><a href="https://github.com/YauhenBichel/humanoid-companion/blob/main/docs/media/demo-with-sound.mp4" class="link-demo">Demo<span class="visually-hidden"> for humanoid-companion</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/humanoid-companion/blob/main/docs/speed-sweep.md" class="link-benchmarks">Benchmarks<span class="visually-hidden"> for humanoid-companion</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/humanoid-companion" class="link-code">Code<span class="visually-hidden"> for humanoid-companion</span></a></li>
+  </ul>
+</li><li class="card" data-tags="macos llm voice" id="humanoid-desktop">
+  <h3 class="card-title">humanoid-desktop</h3>
+  <p class="card-what">A small robot character on your Mac desktop that you can type or speak to; it answers with its face, a speech bubble and its voice.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A friendly front end for an AI model you already use.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>macos</li>
+    <li>llm</li>
+    <li>voice</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for humanoid-desktop">
+    <li><a href="https://github.com/YauhenBichel/humanoid-desktop/blob/main/docs/media/demo.mp4" class="link-demo">Demo<span class="visually-hidden"> for humanoid-desktop</span></a></li>
+    <li><a href="https://yauhenbichel.github.io/humanoid-desktop/" class="link-docs">Docs<span class="visually-hidden"> for humanoid-desktop</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/humanoid-desktop" class="link-code">Code<span class="visually-hidden"> for humanoid-desktop</span></a></li>
+  </ul>
+</li><li class="card" data-tags="react-native performance" id="rn-trace">
+  <h3 class="card-title">rn-trace</h3>
+  <p class="card-what">Finds out why a tap in a phone app did nothing, for React Native and React apps.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Shows blocked moments, slow responses and repeated taps, and sends them to standard monitoring tools (OpenTelemetry).</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>react-native</li>
+    <li>performance</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for rn-trace">
+    <li><a href="https://yauhenbichel.github.io/rn-trace/" class="link-docs">Docs<span class="visually-hidden"> for rn-trace</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/rn-trace" class="link-code">Code<span class="visually-hidden"> for rn-trace</span></a></li>
+  </ul>
+</li><li class="card" data-tags="react-native images" id="rn-scale-reference">
+  <h3 class="card-title">rn-scale-reference</h3>
+  <p class="card-what">Measures things in a phone photo in millimetres, using a coin or sticker of known size in the same picture.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Always says it is an estimate, and explains when a photo cannot be measured.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>react-native</li>
+    <li>images</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for rn-scale-reference">
+    <li><a href="https://github.com/YauhenBichel/rn-scale-reference" class="link-code">Code<span class="visually-hidden"> for rn-scale-reference</span></a></li>
+  </ul>
+</li><li class="card" data-tags="react-native images" id="rn-photo-quality">
+  <h3 class="card-title">rn-photo-quality</h3>
+  <p class="card-what">Checks on the phone whether a photo is too dark, unevenly lit or blurry.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Tells users to retake a bad photo straight away, and whether two photos can be compared.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>react-native</li>
+    <li>images</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for rn-photo-quality">
+    <li><a href="https://github.com/YauhenBichel/rn-photo-quality" class="link-code">Code<span class="visually-hidden"> for rn-photo-quality</span></a></li>
+  </ul>
+</li><li class="card" data-tags="react-native health" id="rn-health-data">
+  <h3 class="card-title">rn-health-data</h3>
+  <p class="card-what">Reads steps, sleep, workouts and water from Apple Health and Android Health Connect through one interface.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> One piece of code for both phone systems; it only reads, never writes.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>react-native</li>
+    <li>health</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for rn-health-data">
+    <li><a href="https://github.com/YauhenBichel/rn-health-data" class="link-code">Code<span class="visually-hidden"> for rn-health-data</span></a></li>
+  </ul>
+</li><li class="card" data-tags="react-native ios" id="audioplayer">
+  <h3 class="card-title">AudioPlayer</h3>
+  <p class="card-what">An iPhone music player app that plays songs from Google Drive, iCloud Drive and the phone itself.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> An early React Native app of mine.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>react-native</li>
+    <li>ios</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for AudioPlayer">
+    <li><a href="https://github.com/YauhenBichel/AudioPlayer" class="link-code">Code<span class="visually-hidden"> for AudioPlayer</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-cloud" class="theme" aria-labelledby="theme-cloud-title">
+        <h2 id="theme-cloud-title">GitHub and cloud tooling</h2>
+        <p class="section-blurb">Small, reusable pieces for GitHub repositories and Amazon Web Services (AWS) set-ups.</p>
+        <ul class="cards">
+<li class="card" data-tags="github-actions" id="merge-cheer">
+  <h3 class="card-title">merge-cheer</h3>
+  <p class="card-what">A GitHub add-on that posts a family-friendly animated GIF when a pull request (a proposed code change) is merged.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A small celebration for contributors, with no set-up.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>github-actions</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for merge-cheer">
+    <li><a href="https://yauhenbichel.github.io/merge-cheer/" class="link-docs">Docs<span class="visually-hidden"> for merge-cheer</span></a></li>
+    <li><a href="https://github.com/marketplace/actions/merge-cheer" class="link-package">Package<span class="visually-hidden"> for merge-cheer</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/merge-cheer" class="link-code">Code<span class="visually-hidden"> for merge-cheer</span></a></li>
+  </ul>
+</li><li class="card" data-tags="github-actions" id="readme-contributors">
+  <h3 class="card-title">readme-contributors</h3>
+  <p class="card-what">A GitHub add-on that adds a wall of contributor faces to a project&#39;s README page, one clickable card per person.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Thanks the people who helped, and leaves bots out.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>github-actions</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for readme-contributors">
+    <li><a href="https://yauhenbichel.github.io/readme-contributors/" class="link-demo">Demo<span class="visually-hidden"> for readme-contributors</span></a></li>
+    <li><a href="https://github.com/marketplace/actions/readme-contributors" class="link-package">Package<span class="visually-hidden"> for readme-contributors</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/readme-contributors" class="link-code">Code<span class="visually-hidden"> for readme-contributors</span></a></li>
+  </ul>
+</li><li class="card" data-tags="github-actions linux ci" id="homerunner">
+  <h3 class="card-title">homerunner</h3>
+  <p class="card-what">Runs the automatic tests of your private GitHub projects on your own Linux computer.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> One command per project; it refuses to run for public projects.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>github-actions</li>
+    <li>linux</li>
+    <li>ci</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for homerunner">
+    <li><a href="https://github.com/YauhenBichel/homerunner" class="link-code">Code<span class="visually-hidden"> for homerunner</span></a></li>
+  </ul>
+</li><li class="card" data-tags="github-actions terraform" id="github-action-terraform-output">
+  <h3 class="card-title">github-action-terraform-output</h3>
+  <p class="card-what">A GitHub add-on that reads the outputs of Terraform, a tool that sets up cloud servers from code.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Passes those values to later steps of an automated workflow.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>github-actions</li>
+    <li>terraform</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for github-action-terraform-output">
+    <li><a href="https://github.com/YauhenBichel/github-action-terraform-output" class="link-code">Code<span class="visually-hidden"> for github-action-terraform-output</span></a></li>
+  </ul>
+</li><li class="card" data-tags="terraform aws" id="terraform-aws-parameter-store">
+  <h3 class="card-title">terraform-aws-parameter-store</h3>
+  <p class="card-what">A ready-made Terraform building block for storing settings in AWS Parameter Store.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Reuse it instead of writing the same set-up again.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>terraform</li>
+    <li>aws</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for terraform-aws-parameter-store">
+    <li><a href="https://registry.terraform.io/modules/YauhenBichel/parameter-store/aws/latest" class="link-package">Package<span class="visually-hidden"> for terraform-aws-parameter-store</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/terraform-aws-parameter-store" class="link-code">Code<span class="visually-hidden"> for terraform-aws-parameter-store</span></a></li>
+  </ul>
+</li><li class="card" data-tags="terraform aws" id="terraform-aws-eventbridge-batch-trigger">
+  <h3 class="card-title">terraform-aws-eventbridge-batch-trigger</h3>
+  <p class="card-what">A ready-made Terraform building block that starts an AWS Batch job when an AWS EventBridge rule fires.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Runs background jobs on a schedule or event without hand-written glue.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>terraform</li>
+    <li>aws</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for terraform-aws-eventbridge-batch-trigger">
+    <li><a href="https://registry.terraform.io/modules/YauhenBichel/eventbridge-batch-trigger/aws/latest" class="link-package">Package<span class="visually-hidden"> for terraform-aws-eventbridge-batch-trigger</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/terraform-aws-eventbridge-batch-trigger" class="link-code">Code<span class="visually-hidden"> for terraform-aws-eventbridge-batch-trigger</span></a></li>
+  </ul>
+</li><li class="card" data-tags="terraform aws" id="terraform-aws-batch-job-revision">
+  <h3 class="card-title">terraform-aws-batch-job-revision</h3>
+  <p class="card-what">A ready-made Terraform building block that creates a new version of an AWS Batch job definition.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Keeps background-job settings in code, so changes are reviewed.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>terraform</li>
+    <li>aws</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for terraform-aws-batch-job-revision">
+    <li><a href="https://registry.terraform.io/modules/YauhenBichel/batch-job-revision/aws/latest" class="link-package">Package<span class="visually-hidden"> for terraform-aws-batch-job-revision</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/terraform-aws-batch-job-revision" class="link-code">Code<span class="visually-hidden"> for terraform-aws-batch-job-revision</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+      <section id="theme-other" class="theme" aria-labelledby="theme-other-title">
+        <h2 id="theme-other-title">Other experiments</h2>
+        <p class="section-blurb">Older or smaller projects: learning exercises and worked examples.</p>
+        <ul class="cards">
+<li class="card" data-tags="maps example" id="demo-openlr-mapbox-data">
+  <h3 class="card-title">demo-openlr-mapbox-data</h3>
+  <p class="card-what">A worked example of matching road locations between two map providers (OpenLR references and Mapbox traffic data).</p>
+  <p class="card-why"><span class="label">Why it helps:</span> Comes with a runnable demo on made-up data.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>maps</li>
+    <li>example</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for demo-openlr-mapbox-data">
+    <li><a href="https://github.com/YauhenBichel/demo-openlr-mapbox-data/tree/main/traffic-demo" class="link-demo">Demo<span class="visually-hidden"> for demo-openlr-mapbox-data</span></a></li>
+    <li><a href="https://yauhenbichel.github.io/demo-openlr-mapbox-data/" class="link-docs">Docs<span class="visually-hidden"> for demo-openlr-mapbox-data</span></a></li>
+    <li><a href="https://github.com/YauhenBichel/demo-openlr-mapbox-data" class="link-code">Code<span class="visually-hidden"> for demo-openlr-mapbox-data</span></a></li>
+  </ul>
+</li><li class="card" data-tags="java spring" id="text-to-image-restful-service">
+  <h3 class="card-title">Text-to-image-RESTful-service</h3>
+  <p class="card-what">The outline of a web service that would turn a text prompt into a picture with Stable Diffusion (Java, Spring Boot, Docker).</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A starting point only: the image-making part is still a placeholder.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>java</li>
+    <li>spring</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for Text-to-image-RESTful-service">
+    <li><a href="https://github.com/YauhenBichel/Text-to-image-RESTful-service" class="link-code">Code<span class="visually-hidden"> for Text-to-image-RESTful-service</span></a></li>
+  </ul>
+</li><li class="card" data-tags="chatbot" id="fb-messenger-bot">
+  <h3 class="card-title">fb-messenger-bot</h3>
+  <p class="card-what">A Facebook Messenger chat bot that finds events near you at a time that suits you, using the Ticketmaster service.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> An early chat-bot experiment.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>chatbot</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for fb-messenger-bot">
+    <li><a href="https://github.com/YauhenBichel/fb-messenger-bot" class="link-code">Code<span class="visually-hidden"> for fb-messenger-bot</span></a></li>
+  </ul>
+</li><li class="card" data-tags="dotnet example" id="customers-web-api">
+  <h3 class="card-title">Customers-Web-API</h3>
+  <p class="card-what">A small web service for managing a customer list, written in .NET Core.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A learning exercise in partial updates (PATCH) and Docker.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>dotnet</li>
+    <li>example</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for Customers-Web-API">
+    <li><a href="https://github.com/YauhenBichel/Customers-Web-API" class="link-code">Code<span class="visually-hidden"> for Customers-Web-API</span></a></li>
+  </ul>
+</li><li class="card" data-tags="java example" id="api-using-sockets-and-servlets">
+  <h3 class="card-title">API-using-sockets-and-servlets</h3>
+  <p class="card-what">A small web service built directly on sockets and Java servlets, with the Jetty server.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A learning exercise in how web servers work underneath.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>java</li>
+    <li>example</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for API-using-sockets-and-servlets">
+    <li><a href="https://github.com/YauhenBichel/API-using-sockets-and-servlets" class="link-code">Code<span class="visually-hidden"> for API-using-sockets-and-servlets</span></a></li>
+  </ul>
+</li><li class="card" data-tags="java example" id="retry-with-resilience4j">
+  <h3 class="card-title">Retry-with-resilience4j</h3>
+  <p class="card-what">Checks whether a web page is up, and tries again on failure, using the resilience4j library.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A small example of retrying safely.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>java</li>
+    <li>example</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for Retry-with-resilience4j">
+    <li><a href="https://github.com/YauhenBichel/Retry-with-resilience4j" class="link-code">Code<span class="visually-hidden"> for Retry-with-resilience4j</span></a></li>
+  </ul>
+</li><li class="card" data-tags="grpc notes" id="services-with-mesh-and-grpc">
+  <h3 class="card-title">Services-with-Mesh-and-gRPC</h3>
+  <p class="card-what">Notes and resources on small services that talk to each other over gRPC behind a service mesh.</p>
+  <p class="card-why"><span class="label">Why it helps:</span> A reading list for learning how services find and call each other.</p>
+  <ul class="card-tags" aria-label="Tags">
+    <li>grpc</li>
+    <li>notes</li>
+  </ul>
+  <ul class="card-links" aria-label="Links for Services-with-Mesh-and-gRPC">
+    <li><a href="https://github.com/YauhenBichel/Services-with-Mesh-and-gRPC" class="link-code">Code<span class="visually-hidden"> for Services-with-Mesh-and-gRPC</span></a></li>
+  </ul>
+</li>        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+<p>I also translate open-source projects into Belarusian.</p>      <p>Facts on this page come from each project's own README. Built from
+        <a href="https://github.com/YauhenBichel/eugenebichel.github.io">this repository</a>.</p>
+    </div>
+  </footer>
+  <script src="assets/filter.js" defer></script>
 </body>
 </html>
