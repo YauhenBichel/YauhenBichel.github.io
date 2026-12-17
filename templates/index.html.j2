@@ -4,8 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{{ owner.name }}: projects</title>
-  <meta name="description" content="Public projects by {{ owner.name }}: home AI server, privacy tools, Belarusian speech, robots and more, with demos and measured results.">
+  {% set description = "Public projects by " ~ owner.name ~ ": a home AI server running local LLMs, tools for AI coding assistants, small language models, privacy tools, Belarusian speech and robots, with demos and measured results." %}
+  <title>{{ owner.name }}: AI and software projects</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ owner.name }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ owner.site_url }}">
+  <link rel="alternate" type="text/markdown" title="All projects as Markdown (llms.txt)" href="{{ owner.site_url }}llms.txt">
+  <link rel="sitemap" type="application/xml" href="{{ owner.site_url }}sitemap.xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="{{ owner.name }}">
+  <meta property="og:title" content="{{ owner.name }}: AI and software projects">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ owner.site_url }}">
+  <meta property="og:image" content="{{ owner.site_url }}assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The top of the portfolio page: the name {{ owner.name }}, a short intro and the featured projects.">
+  <meta property="profile:username" content="{{ owner.github }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ owner.name }}: AI and software projects">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ owner.site_url }}assets/og.jpg">
+  <script type="application/ld+json">
+{{ jsonld | safe }}
+  </script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -74,6 +97,7 @@
       {% if owner.translations %}<p>{{ owner.translations }}</p>{% endif %}
       <p>Facts on this page come from each project's own README. Built from
         <a href="https://github.com/{{ owner.github }}/eugenebichel.github.io">this repository</a>.</p>
+      <p>The same list as plain Markdown, for AI assistants: <a href="llms.txt">llms.txt</a>.</p>
     </div>
   </footer>
   <script src="assets/filter.js" defer></script>

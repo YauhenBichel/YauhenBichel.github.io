@@ -141,3 +141,50 @@ def test_build_to_folder(tmp_path):
     assert build.main(["--out", str(tmp_path / "site")]) == 0
     assert (tmp_path / "site" / "index.html").is_file()
     assert (tmp_path / "site" / "assets" / "style.css").is_file()
+
+
+def test_structured_data_lists_every_project(raw, page):
+    block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    assert block, "JSON-LD missing"
+    doc = json.loads(block.group(1))
+    graph = {node["@type"]: node for node in doc["@graph"]}
+    assert graph["Person"]["name"] == raw["owner"]["name"]
+    names = [i["item"]["name"] for i in graph["ItemList"]["itemListElement"]]
+    assert sorted(names) == sorted(p["name"] for p in raw["projects"])
+    for item in graph["ItemList"]["itemListElement"]:
+        assert item["item"]["codeRepository"].startswith("https://")
+
+
+def test_head_has_search_and_social_tags(raw, page):
+    site = raw["owner"]["site_url"]
+    assert f'<link rel="canonical" href="{site}">' in page
+    assert f'<meta property="og:image" content="{site}assets/og.jpg">' in page
+    assert 'name="twitter:card" content="summary_large_image"' in page
+    assert (ROOT / "assets" / "og.jpg").is_file()
+
+
+def test_llms_txt_has_every_project_and_link(raw):
+    text = build.llms_txt(raw)
+    assert text.startswith(f"# {raw['owner']['name']}")
+    for p in raw["projects"]:
+        assert f"### {p['name']}" in text
+        for link in p["links"]:
+            assert f"({link['url']})" in text
+
+
+def test_crawler_files(tmp_path, raw):
+    build.main(["--out", str(tmp_path / "site")])
+    site = tmp_path / "site"
+    robots = (site / "robots.txt").read_text()
+    assert f"Sitemap: {raw['owner']['site_url']}sitemap.xml" in robots
+    assert "Disallow" not in robots
+    for bot in ("GPTBot", "ClaudeBot", "PerplexityBot", "Googlebot"):
+        assert f"User-agent: {bot}" in robots
+    assert raw["owner"]["site_url"] in (site / "sitemap.xml").read_text()
+    assert (site / "llms.txt").read_text() == build.llms_txt(raw)
+
+
+def test_no_personal_data_in_llms_txt(raw):
+    text = build.llms_txt(raw)
+    for pattern in (r"/Users/", r"/home/", r"@gmail", r"\b192\.168\."):
+        assert not re.search(pattern, text), pattern

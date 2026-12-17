@@ -14,7 +14,8 @@
       "required": [
         "name",
         "github",
-        "intro"
+        "intro",
+        "site_url"
       ],
       "additionalProperties": false,
       "properties": {
@@ -36,6 +37,10 @@
         },
         "translations": {
           "type": "string"
+        },
+        "site_url": {
+          "type": "string",
+          "pattern": "^https://.+/$"
         }
       }
     },

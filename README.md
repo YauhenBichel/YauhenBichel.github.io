@@ -61,6 +61,22 @@ To see what is missing, run `uv run tools/refresh.py`. It lists public
 repositories (not forks, not archived) that are not on the page yet, and any
 dead links. It only reports; it never rewrites descriptions.
 
+## Search engines and AI assistants
+
+The build adds what search engines and AI assistants read:
+
+- in the page head: a description, a canonical link, Open Graph and Twitter
+  tags with a preview image (`assets/og.jpg`), and schema.org JSON-LD that
+  names the person and lists every project with its code link;
+- in the deployed site: `llms.txt` (every project as plain Markdown, see
+  [llmstxt.org](https://llmstxt.org)), `sitemap.xml` and `robots.txt`, which
+  lets every crawler in, AI crawlers included.
+
+Crawlers only read `robots.txt` and `llms.txt` at the root of a domain. While
+the site lives under `/eugenebichel.github.io/`, they are linked from the page
+instead; renaming the repository to `YauhenBichel.github.io` moves the site to
+the root and makes them work as intended.
+
 ## Old demo
 
 The original AngularJS demo ("Monkey tricks") was removed. It is still in the
