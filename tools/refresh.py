@@ -28,7 +28,7 @@ from check_links import check, collect_urls  # noqa: E402
 
 # Public repositories left off the site on purpose (see the README).
 IGNORED = {
-    "eugenebichel.github.io",
+    "yauhenbichel.github.io",
     "yauhenbichel",
     "test-project-booking-api",
     "checkup-support",

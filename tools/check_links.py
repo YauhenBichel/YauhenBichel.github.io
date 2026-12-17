@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import load  # noqa: E402
 
-USER_AGENT = "portfolio-link-check/1.0 (+https://github.com/YauhenBichel/eugenebichel.github.io)"
+USER_AGENT = "portfolio-link-check/1.0 (+https://github.com/YauhenBichel/YauhenBichel.github.io)"
 TIMEOUT = 20
 SKIP_HOSTS: set[str] = set()
 
