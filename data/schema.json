@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio projects",
+  "type": "object",
+  "required": [
+    "owner",
+    "themes",
+    "projects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "owner": {
+      "type": "object",
+      "required": [
+        "name",
+        "github",
+        "intro"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$"
+        },
+        "huggingface": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1
+        },
+        "translations": {
+          "type": "string"
+        }
+      }
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "blurb"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blurb": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "theme",
+          "summary",
+          "why",
+          "tags",
+          "links"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 10
+          },
+          "why": {
+            "type": "string",
+            "minLength": 10
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "demo",
+                    "benchmarks",
+                    "code",
+                    "docs",
+                    "model",
+                    "dataset",
+                    "package"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

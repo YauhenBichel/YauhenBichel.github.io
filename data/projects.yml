@@ -1,0 +1,659 @@
+# Projects shown on the site. Edit this file, then run: uv run tools/build.py
+#
+# Each project:
+#   name:     the GitHub repository name (must be unique)
+#   theme:    the id of one theme below
+#   featured: true for the 4-6 projects shown at the top (optional)
+#   summary:  one plain sentence: what it is (a non-engineer should follow it)
+#   why:      one plain sentence: why it is useful
+#   facts:    optional short measured results, copied from the project's README
+#   tags:     short lowercase words used by the filter
+#   links:    list of {kind, url} plus an optional label; kind is one of
+#             demo, benchmarks, code, docs, model, dataset, package
+# Only use facts and links that appear in the project's own README,
+# and check that every link works (tools/refresh.py reports dead ones).
+
+owner:
+  name: Yauhen Bichel
+  github: YauhenBichel
+  huggingface: https://huggingface.co/YauhenBichel
+  intro: >-
+    I build software, and in my own time I build things around AI that runs at
+    home instead of in the cloud. These are my public projects, grouped by
+    theme. Each card says what the project is, why it can help, and links to a
+    demo, measured results and the code where they exist.
+  translations: >-
+    I also translate open-source projects into Belarusian.
+
+themes:
+  - id: yserver
+    title: "yserver: my home AI server"
+    blurb: >-
+      One small computer at home runs open AI language models for my coding
+      tools. These projects build, measure and look after it.
+  - id: assistants
+    title: Tools for AI coding assistants
+    blurb: >-
+      Add-ons for AI coding assistants such as Claude Code: they keep context,
+      check the code the assistant writes, and save me time.
+  - id: models
+    title: Models and benchmarks
+    blurb: >-
+      Small language models I trained or tuned myself, with honest scores.
+  - id: privacy
+    title: Privacy and safety
+    blurb: >-
+      Tools that keep private data from leaking into AI services or public
+      uploads.
+  - id: belarusian
+    title: Belarusian language
+    blurb: >-
+      Speech, voice and language tools for Belarusian, a language with few
+      digital tools.
+  - id: robots
+    title: Robots and apps
+    blurb: >-
+      A simulated walking robot, a desktop helper and building blocks for
+      phone apps.
+  - id: cloud
+    title: GitHub and cloud tooling
+    blurb: >-
+      Small, reusable pieces for GitHub repositories and Amazon Web Services
+      (AWS) set-ups.
+  - id: other
+    title: Other experiments
+    blurb: >-
+      Older or smaller projects: learning exercises and worked examples.
+
+projects:
+  # ---- yserver ----
+  - name: yserver-local-llm-system
+    theme: yserver
+    featured: true
+    summary: >-
+      A write-up of how one small computer at home runs open AI language models
+      for my coding tools.
+    why: >-
+      Shows, with measured numbers, what a home AI server can really do and
+      what went wrong along the way.
+    facts:
+      - "132 test requests, 0 failures (measured 19 Sep 2026)"
+      - "0.64 s until the first word appears, then about 50 tokens (word pieces) per second"
+    tags: [llm, self-hosted, architecture]
+    links:
+      - {kind: demo, url: "https://huggingface.co/spaces/YauhenBichel/my-own-llm-system"}
+      - {kind: benchmarks, url: "https://github.com/YauhenBichel/yserver-local-llm-system/blob/main/docs/numbers.md"}
+      - {kind: docs, url: "https://github.com/YauhenBichel/yserver-local-llm-system/tree/main/talk"}
+      - {kind: code, url: "https://github.com/YauhenBichel/yserver-local-llm-system"}
+
+  - name: llm-hops
+    theme: yserver
+    summary: >-
+      Records what happens inside each request to a home AI server, so you can
+      see where the time goes.
+    why: >-
+      Tells you whether a slow answer was waiting in a queue, loading the model
+      or actually thinking.
+    facts:
+      - "Handles 9,935 trace records (spans) per second using 33 MB of memory"
+    tags: [llm, tracing, self-hosted]
+    links:
+      - {kind: docs, url: "https://github.com/YauhenBichel/llm-hops/blob/main/docs/privacy.md"}
+      - {kind: code, url: "https://github.com/YauhenBichel/llm-hops"}
+
+  - name: moe-fit
+    theme: yserver
+    summary: >-
+      Tells you whether a large "mixture-of-experts" AI model will fit on your
+      computer, and how fast it might run, before you download it.
+    why: >-
+      Reads a 3 MB index file instead of downloading hundreds of gigabytes of
+      model weights.
+    tags: [llm, cli, python]
+    links:
+      - {kind: package, url: "https://pypi.org/project/moe-fit/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/moe-fit"}
+
+  - name: ai-models-comparison
+    theme: yserver
+    summary: >-
+      Lists new open AI models and shows which ones fit your graphics card and
+      memory.
+    why: >-
+      Saves you downloading a model only to find it does not fit; it downloads
+      nothing itself.
+    tags: [llm, cli, mcp]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/ai-models-comparison"}
+
+  - name: strix-halo-jax
+    theme: yserver
+    summary: >-
+      Instructions and a test for running the JAX and MuJoCo MJX machine learning
+      and physics libraries on an AMD Strix Halo computer.
+    why: >-
+      Uses ordinary pip packages, and the test stops cleanly instead of hanging
+      when something is broken.
+    tags: [amd, jax, python]
+    links:
+      - {kind: benchmarks, url: "https://github.com/YauhenBichel/strix-halo-jax/blob/main/docs/evidence-2026-09-11.md"}
+      - {kind: code, url: "https://github.com/YauhenBichel/strix-halo-jax"}
+
+  - name: yserver-vscode
+    theme: yserver
+    summary: >-
+      A VS Code extension that sends selected code to your own AI server and
+      shows the answer.
+    why: >-
+      Lets you ask about code without sending it to a cloud service.
+    tags: [vscode, llm, self-hosted]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/yserver-vscode"}
+
+  - name: silent-failures
+    theme: yserver
+    summary: >-
+      Read-only checks that find problems a Linux server will not tell you
+      about, such as a stopped watchdog or failing scheduled jobs.
+    why: >-
+      Catches quiet failures before they turn into a dead server; it changes
+      nothing.
+    tags: [linux, monitoring]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/silent-failures"}
+
+  - name: server-durability
+    theme: yserver
+    summary: >-
+      Checks whether your server could lose data: its databases, its files, its
+      backups and whether those backups really restore.
+    why: >-
+      A backup you have never restored is only a hope; this tests it.
+    tags: [backups, linux, sqlite]
+    links:
+      - {kind: dataset, url: "https://huggingface.co/datasets/YauhenBichel/yserver-durability-experiments"}
+      - {kind: code, url: "https://github.com/YauhenBichel/server-durability"}
+
+  # ---- assistants ----
+  - name: context-handoff
+    theme: assistants
+    summary: >-
+      A Claude Code plugin that saves your conversation word for word before the
+      assistant shortens its memory, and gives it back afterwards.
+    why: >-
+      Long sessions stop forgetting what you asked for.
+    tags: [claude-code, plugin]
+    links:
+      - {kind: docs, url: "https://yauhenbichel.github.io/context-handoff/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/context-handoff"}
+
+  - name: owner-queue
+    theme: assistants
+    summary: >-
+      A Claude Code plugin that collects everything your AI sessions are waiting
+      on you for (pull requests, permission prompts, questions) in one list.
+    why: >-
+      When several sessions run at once, nothing waiting for you gets lost.
+    tags: [claude-code, plugin]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/owner-queue"}
+
+  - name: memlane
+    theme: assistants
+    summary: >-
+      One notebook of facts, stored on your own machine, that your AI coding
+      sessions read when they start.
+    why: >-
+      You stop repeating the same background to every session, and private
+      notes never leave your computer.
+    tags: [llm, memory, git]
+    links:
+      - {kind: benchmarks, url: "https://github.com/YauhenBichel/memlane/blob/main/docs/benchmarks.md"}
+      - {kind: code, url: "https://github.com/YauhenBichel/memlane"}
+
+  - name: code-gate
+    theme: assistants
+    summary: >-
+      Checks code written by an AI for security holes, slow algorithms and
+      missing timeouts.
+    why: >-
+      Catches common AI coding mistakes before a person has to review them.
+    tags: [code-review, mcp, claude-code]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/code-gate"}
+
+  - name: engineering-skills
+    theme: assistants
+    summary: >-
+      34 written playbooks ("skills") that tell an AI coding assistant how to
+      plan, build, test, debug, review and ship work.
+    why: >-
+      Gives an assistant, or a small local model, a clear checklist for each
+      kind of task.
+    tags: [skills, llm]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/engineering-skills"}
+
+  - name: when-free
+    theme: assistants
+    summary: >-
+      Finds the free time slots in your Google, Outlook or iCloud calendars.
+    why: >-
+      An assistant can offer meeting times for you; it runs on your machine and
+      only reads calendars.
+    tags: [calendar, mcp, cli]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/when-free"}
+
+  # ---- models ----
+  - name: tiny-python-llm
+    theme: models
+    featured: true
+    summary: >-
+      A very small AI model that writes Python code, trained from scratch on my
+      home server.
+    why: >-
+      Shows honestly what a model this small can and cannot do, with every step
+      written down.
+    facts:
+      - "14 million parameters, trained on 31.5 million tokens"
+      - "Solves 0.6% of the HumanEval coding test (1 of 164); the similar-sized codeparrot-small solves 4.3%"
+    tags: [llm, training, python]
+    links:
+      - {kind: model, url: "https://huggingface.co/YauhenBichel/tiny-python-llm-14m"}
+      - {kind: benchmarks, url: "https://github.com/YauhenBichel/tiny-python-llm/blob/main/docs/BENCHMARK-2026-12-15-14m.md"}
+      - {kind: code, url: "https://github.com/YauhenBichel/tiny-python-llm"}
+
+  - name: py-harness
+    theme: models
+    featured: true
+    summary: >-
+      Lets a small AI model running on your own computer answer questions about,
+      write tests for and fix one folder of Python code.
+    why: >-
+      Coding help with no cloud service; its own notes say it is not yet ready
+      for everyday use, and show why.
+    facts:
+      - "8B model: 9 of 9 on the daily test set"
+      - "Writing changes in a real 4,580-file project: works 1 time in 12"
+    tags: [llm, python, ollama]
+    links:
+      - {kind: docs, url: "https://yauhenbichel.github.io/py-harness/"}
+      - {kind: benchmarks, url: "https://yauhenbichel.github.io/py-harness/investigations/"}
+      - {kind: model, url: "https://huggingface.co/YauhenBichel/python-vibe-0.5b"}
+      - {kind: dataset, url: "https://huggingface.co/datasets/YauhenBichel/py-harness-intents"}
+      - {kind: package, url: "https://pypi.org/project/py-harness-cli/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/py-harness"}
+
+  # ---- privacy ----
+  - name: privacy-gate-llm
+    theme: privacy
+    featured: true
+    summary: >-
+      Spots health details, passwords and other personal data in a message
+      before it is sent to a cloud AI, so that message can stay on your
+      computer.
+    why: >-
+      Catches private details written in plain words, which simple pattern
+      rules miss. It is not a medical device.
+    facts:
+      - "Catches 110 of 111 sensitive examples (99.1%) in a 206-example test set"
+      - "Wrongly holds back 5.3% of safe messages"
+      - "Pattern rules (regex) alone catch 9.0%"
+    tags: [privacy, llm, classifier]
+    links:
+      - {kind: demo, url: "https://huggingface.co/spaces/YauhenBichel/privacy-gate-llm-demo"}
+      - {kind: docs, url: "https://yauhenbichel.github.io/privacy-gate-llm/"}
+      - {kind: model, url: "https://huggingface.co/YauhenBichel/privacy-gate-llm"}
+      - {kind: dataset, url: "https://huggingface.co/datasets/YauhenBichel/privacy-gate-gold"}
+      - {kind: package, url: "https://pypi.org/project/privacy-gate-llm/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/privacy-gate-llm"}
+
+  - name: localpix
+    theme: privacy
+    summary: >-
+      Reads pictures and PDFs on your own computer and covers private values,
+      such as account numbers, before you share them.
+    why: >-
+      No internet and no AI model involved, so the picture never leaves your
+      machine.
+    tags: [privacy, images, mcp]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/localpix"}
+
+  - name: regex-parity
+    theme: privacy
+    summary: >-
+      Makes one set of text-matching rules (regular expressions) give the same
+      answer in seven programming languages.
+    why: >-
+      A privacy filter that behaves differently in each language leaks data;
+      this keeps them in step, even on look-alike characters.
+    tags: [regex, testing]
+    links:
+      - {kind: docs, url: "https://yauhenbichel.github.io/regex-parity/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/regex-parity"}
+
+  - name: hf-publish
+    theme: privacy
+    summary: >-
+      Uploads a folder to Hugging Face, a site for sharing AI models and data,
+      after checking it for leaked secrets.
+    why: >-
+      Scans, uploads, checks the result and tells you how to undo it.
+    tags: [huggingface, privacy, cli]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/hf-publish"}
+
+  # ---- belarusian ----
+  - name: belarusian-asr
+    theme: belarusian
+    featured: true
+    summary: >-
+      Turns spoken Belarusian into text on an ordinary computer, without a
+      graphics card.
+    why: >-
+      Much more accurate and much faster than a well-known general model on
+      Belarusian speech.
+    facts:
+      - "On 200 test recordings: 4.7% wrong letters and 12.9% wrong words"
+      - "Whisper large-v3 on the same recordings: 10.4% wrong letters and 43.1% wrong words"
+      - "0.19 s per recording against 7.09 s: 37 times faster"
+    tags: [speech, belarusian, onnx]
+    links:
+      - {kind: demo, label: "Demo (web page)", url: "https://yauhenbichel.github.io/belarusian-asr/"}
+      - {kind: demo, label: "Demo (Hugging Face)", url: "https://huggingface.co/spaces/YauhenBichel/belarusian-asr"}
+      - {kind: benchmarks, url: "https://github.com/YauhenBichel/belarusian-asr/blob/main/docs/BENCHMARKS.md"}
+      - {kind: code, url: "https://github.com/YauhenBichel/belarusian-asr"}
+
+  - name: belarusian-tts
+    theme: belarusian
+    summary: >-
+      Reads Belarusian text aloud in a native speaker's voice, on your own
+      server.
+    why: >-
+      Works with tools built for the OpenAI speech interface, with no cloud
+      service.
+    tags: [speech, belarusian]
+    links:
+      - {kind: demo, url: "https://github.com/YauhenBichel/belarusian-tts/blob/main/docs/media/before-after.mp4"}
+      - {kind: code, url: "https://github.com/YauhenBichel/belarusian-tts"}
+
+  - name: belarusian-verse
+    theme: belarusian
+    summary: >-
+      Checks stress, rhyme, rhythm and word agreement in Belarusian poems.
+    why: >-
+      Helps poets and language researchers; built on GrammarDB, a Belarusian
+      grammar database.
+    tags: [belarusian, nlp, poetry]
+    links:
+      - {kind: dataset, url: "https://huggingface.co/datasets/YauhenBichel/belarusian-verse"}
+      - {kind: code, url: "https://github.com/YauhenBichel/belarusian-verse"}
+
+  - name: belarusian-captcha
+    theme: belarusian
+    summary: >-
+      A "prove you are human" check for web sites, in Belarusian: you finish a
+      proverb.
+    why: >-
+      No cookies and no third parties. Still early: the demo uses placeholder
+      questions.
+    tags: [belarusian, web, privacy]
+    links:
+      - {kind: demo, url: "https://yauhenbichel.github.io/belarusian-captcha/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/belarusian-captcha"}
+
+  # ---- robots ----
+  - name: humanoid-companion
+    theme: robots
+    featured: true
+    summary: >-
+      A simulated humanoid robot that walks, waves and talks, controlled by an
+      AI model running at home.
+    why: >-
+      A safe way to try robot ideas on a computer before touching real
+      hardware.
+    facts:
+      - "Walked 5.27 m in 10 s (0.53 m/s) in the MuJoCo physics simulator"
+      - "Walks steadily from 0.3 to 0.8 m/s"
+    tags: [robotics, simulation, llm]
+    links:
+      - {kind: demo, url: "https://github.com/YauhenBichel/humanoid-companion/blob/main/docs/media/demo-with-sound.mp4"}
+      - {kind: benchmarks, url: "https://github.com/YauhenBichel/humanoid-companion/blob/main/docs/speed-sweep.md"}
+      - {kind: code, url: "https://github.com/YauhenBichel/humanoid-companion"}
+
+  - name: humanoid-desktop
+    theme: robots
+    summary: >-
+      A small robot character on your Mac desktop that you can type or speak
+      to; it answers with its face, a speech bubble and its voice.
+    why: >-
+      A friendly front end for an AI model you already use.
+    tags: [macos, llm, voice]
+    links:
+      - {kind: demo, url: "https://github.com/YauhenBichel/humanoid-desktop/blob/main/docs/media/demo.mp4"}
+      - {kind: docs, url: "https://yauhenbichel.github.io/humanoid-desktop/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/humanoid-desktop"}
+
+  - name: rn-trace
+    theme: robots
+    summary: >-
+      Finds out why a tap in a phone app did nothing, for React Native and
+      React apps.
+    why: >-
+      Shows blocked moments, slow responses and repeated taps, and sends them
+      to standard monitoring tools (OpenTelemetry).
+    tags: [react-native, performance]
+    links:
+      - {kind: docs, url: "https://yauhenbichel.github.io/rn-trace/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/rn-trace"}
+
+  - name: rn-scale-reference
+    theme: robots
+    summary: >-
+      Measures things in a phone photo in millimetres, using a coin or sticker
+      of known size in the same picture.
+    why: >-
+      Always says it is an estimate, and explains when a photo cannot be
+      measured.
+    tags: [react-native, images]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/rn-scale-reference"}
+
+  - name: rn-photo-quality
+    theme: robots
+    summary: >-
+      Checks on the phone whether a photo is too dark, unevenly lit or blurry.
+    why: >-
+      Tells users to retake a bad photo straight away, and whether two photos
+      can be compared.
+    tags: [react-native, images]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/rn-photo-quality"}
+
+  - name: rn-health-data
+    theme: robots
+    summary: >-
+      Reads steps, sleep, workouts and water from Apple Health and Android
+      Health Connect through one interface.
+    why: >-
+      One piece of code for both phone systems; it only reads, never writes.
+    tags: [react-native, health]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/rn-health-data"}
+
+  - name: AudioPlayer
+    theme: robots
+    summary: >-
+      An iPhone music player app that plays songs from Google Drive, iCloud
+      Drive and the phone itself.
+    why: >-
+      An early React Native app of mine.
+    tags: [react-native, ios]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/AudioPlayer"}
+
+  # ---- cloud ----
+  - name: merge-cheer
+    theme: cloud
+    summary: >-
+      A GitHub add-on that posts a family-friendly animated GIF when a pull
+      request (a proposed code change) is merged.
+    why: >-
+      A small celebration for contributors, with no set-up.
+    tags: [github-actions]
+    links:
+      - {kind: docs, url: "https://yauhenbichel.github.io/merge-cheer/"}
+      - {kind: package, url: "https://github.com/marketplace/actions/merge-cheer"}
+      - {kind: code, url: "https://github.com/YauhenBichel/merge-cheer"}
+
+  - name: readme-contributors
+    theme: cloud
+    summary: >-
+      A GitHub add-on that adds a wall of contributor faces to a project's
+      README page, one clickable card per person.
+    why: >-
+      Thanks the people who helped, and leaves bots out.
+    tags: [github-actions]
+    links:
+      - {kind: demo, url: "https://yauhenbichel.github.io/readme-contributors/"}
+      - {kind: package, url: "https://github.com/marketplace/actions/readme-contributors"}
+      - {kind: code, url: "https://github.com/YauhenBichel/readme-contributors"}
+
+  - name: homerunner
+    theme: cloud
+    summary: >-
+      Runs the automatic tests of your private GitHub projects on your own Linux
+      computer.
+    why: >-
+      One command per project; it refuses to run for public projects.
+    tags: [github-actions, linux, ci]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/homerunner"}
+
+  - name: github-action-terraform-output
+    theme: cloud
+    summary: >-
+      A GitHub add-on that reads the outputs of Terraform, a tool that sets up
+      cloud servers from code.
+    why: >-
+      Passes those values to later steps of an automated workflow.
+    tags: [github-actions, terraform]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/github-action-terraform-output"}
+
+  - name: terraform-aws-parameter-store
+    theme: cloud
+    summary: >-
+      A ready-made Terraform building block for storing settings in AWS
+      Parameter Store.
+    why: >-
+      Reuse it instead of writing the same set-up again.
+    tags: [terraform, aws]
+    links:
+      - {kind: package, url: "https://registry.terraform.io/modules/YauhenBichel/parameter-store/aws/latest"}
+      - {kind: code, url: "https://github.com/YauhenBichel/terraform-aws-parameter-store"}
+
+  - name: terraform-aws-eventbridge-batch-trigger
+    theme: cloud
+    summary: >-
+      A ready-made Terraform building block that starts an AWS Batch job when an
+      AWS EventBridge rule fires.
+    why: >-
+      Runs background jobs on a schedule or event without hand-written glue.
+    tags: [terraform, aws]
+    links:
+      - {kind: package, url: "https://registry.terraform.io/modules/YauhenBichel/eventbridge-batch-trigger/aws/latest"}
+      - {kind: code, url: "https://github.com/YauhenBichel/terraform-aws-eventbridge-batch-trigger"}
+
+  - name: terraform-aws-batch-job-revision
+    theme: cloud
+    summary: >-
+      A ready-made Terraform building block that creates a new version of an
+      AWS Batch job definition.
+    why: >-
+      Keeps background-job settings in code, so changes are reviewed.
+    tags: [terraform, aws]
+    links:
+      - {kind: package, url: "https://registry.terraform.io/modules/YauhenBichel/batch-job-revision/aws/latest"}
+      - {kind: code, url: "https://github.com/YauhenBichel/terraform-aws-batch-job-revision"}
+
+  # ---- other ----
+  - name: demo-openlr-mapbox-data
+    theme: other
+    summary: >-
+      A worked example of matching road locations between two map providers
+      (OpenLR references and Mapbox traffic data).
+    why: >-
+      Comes with a runnable demo on made-up data.
+    tags: [maps, example]
+    links:
+      - {kind: demo, url: "https://github.com/YauhenBichel/demo-openlr-mapbox-data/tree/main/traffic-demo"}
+      - {kind: docs, url: "https://yauhenbichel.github.io/demo-openlr-mapbox-data/"}
+      - {kind: code, url: "https://github.com/YauhenBichel/demo-openlr-mapbox-data"}
+
+  - name: Text-to-image-RESTful-service
+    theme: other
+    summary: >-
+      The outline of a web service that would turn a text prompt into a picture
+      with Stable Diffusion (Java, Spring Boot, Docker).
+    why: >-
+      A starting point only: the image-making part is still a placeholder.
+    tags: [java, spring]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/Text-to-image-RESTful-service"}
+
+  - name: fb-messenger-bot
+    theme: other
+    summary: >-
+      A Facebook Messenger chat bot that finds events near you at a time that
+      suits you, using the Ticketmaster service.
+    why: >-
+      An early chat-bot experiment.
+    tags: [chatbot]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/fb-messenger-bot"}
+
+  - name: Customers-Web-API
+    theme: other
+    summary: >-
+      A small web service for managing a customer list, written in .NET Core.
+    why: >-
+      A learning exercise in partial updates (PATCH) and Docker.
+    tags: [dotnet, example]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/Customers-Web-API"}
+
+  - name: API-using-sockets-and-servlets
+    theme: other
+    summary: >-
+      A small web service built directly on sockets and Java servlets, with the
+      Jetty server.
+    why: >-
+      A learning exercise in how web servers work underneath.
+    tags: [java, example]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/API-using-sockets-and-servlets"}
+
+  - name: Retry-with-resilience4j
+    theme: other
+    summary: >-
+      Checks whether a web page is up, and tries again on failure, using the
+      resilience4j library.
+    why: >-
+      A small example of retrying safely.
+    tags: [java, example]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/Retry-with-resilience4j"}
+
+  - name: Services-with-Mesh-and-gRPC
+    theme: other
+    summary: >-
+      Notes and resources on small services that talk to each other over gRPC
+      behind a service mesh.
+    why: >-
+      A reading list for learning how services find and call each other.
+    tags: [grpc, notes]
+    links:
+      - {kind: code, url: "https://github.com/YauhenBichel/Services-with-Mesh-and-gRPC"}
