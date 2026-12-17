@@ -6,7 +6,8 @@ Run from the repository root:
     uv run tools/build.py --out _site  # writes _site/index.html plus assets
 
 The full site also gets the files search engines and AI crawlers look for:
-robots.txt, sitemap.xml and llms.txt (a plain Markdown list of every project).
+robots.txt, sitemap.xml, llms.txt (a plain Markdown list of every project)
+and the IndexNow key file.
 """
 
 from __future__ import annotations
@@ -55,6 +56,11 @@ CRAWLERS = [
     "Applebot-Extended",
     "CCBot",
 ]
+
+
+# IndexNow (https://www.indexnow.org) key. It is public on purpose: the site
+# serves it as <key>.txt to prove that pings from tools/indexnow.py are ours.
+INDEXNOW_KEY = "0e18ecccbc43d87195eec15484162de4"
 
 
 class DataError(ValueError):
@@ -268,6 +274,7 @@ def main(argv: list[str] | None = None) -> int:
     (out / "llms.txt").write_text(llms_txt(data), encoding="utf-8")
     (out / "robots.txt").write_text(robots_txt(site_url), encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap_xml(site_url, dt.date.today()), encoding="utf-8")
+    (out / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     print(
         f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}/ "
         f"({len(data['projects'])} projects)"

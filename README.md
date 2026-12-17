@@ -75,6 +75,11 @@ The build adds what search engines and AI assistants read:
 The repository is named `YauhenBichel.github.io`, so the site is served at the
 root of the domain, where crawlers look for `robots.txt` and `llms.txt`.
 
+After each deploy, the Pages workflow runs `tools/indexnow.py`, which tells
+Bing and the other [IndexNow](https://www.indexnow.org) search engines that the
+page changed. Google does not use IndexNow: add the site and its sitemap in
+Google Search Console once.
+
 ## Old demo
 
 The original AngularJS demo ("Monkey tricks") was removed. It is still in the

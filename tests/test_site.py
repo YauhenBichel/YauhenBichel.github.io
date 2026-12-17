@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build  # noqa: E402
+import indexnow  # noqa: E402
 import refresh  # noqa: E402
 
 HYPE = re.compile(
@@ -188,3 +189,13 @@ def test_no_personal_data_in_llms_txt(raw):
     text = build.llms_txt(raw)
     for pattern in (r"/Users/", r"/home/", r"@gmail", r"\b192\.168\."):
         assert not re.search(pattern, text), pattern
+
+
+def test_indexnow_key_file_and_payload(tmp_path, raw):
+    build.main(["--out", str(tmp_path / "site")])
+    key = build.INDEXNOW_KEY
+    assert (tmp_path / "site" / f"{key}.txt").read_text() == key
+    body = indexnow.payload(raw["owner"]["site_url"])
+    assert body["host"] == "yauhenbichel.github.io"
+    assert body["keyLocation"] == f"{raw['owner']['site_url']}{key}.txt"
+    assert raw["owner"]["site_url"] in body["urlList"]
